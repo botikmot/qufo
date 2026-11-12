@@ -1,231 +1,135 @@
-import type {
-  QuotationDetail,
-} from "@/types/quotation";
+import type { QuotationDetail } from "@/types/quotation";
+
+import { getQuotationPdfPreferences } from "@/lib/quotation-pdf-preferences";
 
 import {
-  getQuotationPdfPreferences,
-} from "@/lib/quotation-pdf-preferences";
-
-import {
-  getRememberedQuotationSubject,
+  //getRememberedQuotationSubject,
   getRememberedQuotationMessage,
 } from "@/lib/quotation-local-storage";
 
-import type {
-  QuotationPdfData,
-} from "./quotation-pdf-types";
+import type { QuotationPdfData } from "./quotation-pdf-types";
 
 export function mapQuotationToPdfData(
   quotation: QuotationDetail,
 ): QuotationPdfData {
+  const snapshotBusinessName = quotation.businessNameSnapshot;
 
-  const snapshotBusinessName =
-    quotation.businessNameSnapshot;
-
-  const business:
-    QuotationPdfData["business"] =
-    snapshotBusinessName !== null &&
-    snapshotBusinessName !== undefined
+  const business: QuotationPdfData["business"] =
+    snapshotBusinessName !== null && snapshotBusinessName !== undefined
       ? {
-          name:
-            snapshotBusinessName,
+          name: snapshotBusinessName,
 
-          logoUrl:
-            quotation.businessLogoUrlSnapshot ??
-            null,
+          logoUrl: quotation.businessLogoUrlSnapshot ?? null,
 
-          address:
-            quotation.businessAddressSnapshot ??
-            null,
+          address: quotation.businessAddressSnapshot ?? null,
 
-          email:
-            quotation.businessEmailSnapshot ??
-            null,
+          email: quotation.businessEmailSnapshot ?? null,
 
-          phone:
-            quotation.businessPhoneSnapshot ??
-            null,
+          phone: quotation.businessPhoneSnapshot ?? null,
         }
       : {
-          name:
-            quotation.organization.name,
+          name: quotation.organization.name,
 
-          logoUrl:
-            quotation.organization.logoUrl ??
-            null,
+          logoUrl: quotation.organization.logoUrl ?? null,
 
-          address:
-            quotation.organization.address ??
-            null,
+          address: quotation.organization.address ?? null,
 
-          email:
-            quotation.organization.email ??
-            null,
+          email: quotation.organization.email ?? null,
 
-          phone:
-            quotation.organization.phone ??
-            null,
+          phone: quotation.organization.phone ?? null,
         };
 
-  const pdfOptions =
-    getQuotationPdfPreferences();
+  const pdfOptions = getQuotationPdfPreferences();
 
-  const subject =
-    getRememberedQuotationSubject(
-      quotation.businessProfileId,
-    );
+  //const subject = getRememberedQuotationSubject(quotation.businessProfileId);
 
-  const quotationMessage =
-    getRememberedQuotationMessage(
-      quotation.businessProfileId,
-    );
+  const quotationMessage = getRememberedQuotationMessage(
+    quotation.businessProfileId,
+  );
 
   return {
-    quotationNumber:
-      quotation.quotationNumber,
+    quotationNumber: quotation.quotationNumber,
 
-    revisionNumber:
-      quotation.revisionNumber ??
-      1,
+    revisionNumber: quotation.revisionNumber ?? 1,
 
-    issueDate:
-      quotation.issueDate,
+    issueDate: quotation.issueDate,
 
-    validUntil:
-      quotation.validUntil,
+    validUntil: quotation.validUntil,
 
-    currency:
-      quotation.currency,
+    currency: quotation.currency,
 
     business,
 
     customer: {
-      name:
-        quotation.customer.name,
+      name: quotation.customer.name,
 
-      companyName:
-        quotation.customer.companyName,
+      companyName: quotation.customer.companyName,
 
-      address:
-        quotation.customer.address ??
-        null,
+      address: quotation.customer.address ?? null,
 
-      email:
-        quotation.customer.email ??
-        null,
+      email: quotation.customer.email ?? null,
 
-      phone:
-        quotation.customer.phone ??
-        null,
+      phone: quotation.customer.phone ?? null,
     },
 
-    items:
-      quotation.items.map(
-        (item, index) => ({
-          id:
-            item.id ??
-            `${quotation.id}-${index}`,
+    items: quotation.items.map((item, index) => ({
+      id: item.id ?? `${quotation.id}-${index}`,
 
-          name:
-            item.name,
+      name: item.name,
 
-          description:
-            item.description,
+      description: item.description,
 
-          quantity:
-            Number(
-              item.quantity,
-            ),
+      quantity: Number(item.quantity),
 
-          unit:
-            item.unit,
+      unit: item.unit,
 
-          unitPrice:
-            Number(
-              item.unitPrice,
-            ),
+      unitPrice: Number(item.unitPrice),
 
-          total:
-            Number(
-              item.total,
-            ),
+      total: Number(item.total),
 
-          imageUrl:
-            item.imageUrl,
+      imageUrl: item.imageUrl,
 
-          imageKey:
-            item.imageKey,
+      imageKey: item.imageKey,
 
-          warrantyDuration:
-            item.warrantyDuration,
+      warrantyDuration: item.warrantyDuration,
 
-          warrantyUnit:
-            item.warrantyUnit,
+      warrantyUnit: item.warrantyUnit,
 
-          warrantyTerms:
-            item.warrantyTerms,
-        }),
-      ),
+      warrantyTerms: item.warrantyTerms,
+    })),
 
-    subtotal:
-      Number(
-        quotation.subtotal,
-      ),
+    subtotal: Number(quotation.subtotal),
 
-    discountAmount:
-      Number(
-        quotation.discountAmount,
-      ),
+    discountAmount: Number(quotation.discountAmount),
 
-    taxAmount:
-      Number(
-        quotation.taxAmount,
-      ),
+    taxAmount: Number(quotation.taxAmount),
 
-    total:
-      Number(
-        quotation.total,
-      ),
+    total: Number(quotation.total),
 
-    notes:
-      quotation.notes ??
-      null,
+    notes: quotation.notes ?? null,
 
-    terms:
-      quotation.terms ??
-      null,
+    terms: quotation.terms ?? null,
 
-    footerNote:
-      quotation.footerNote ??
-      null,
+    footerNote: quotation.footerNote ?? null,
 
-    subject,
+    subject: quotation.subject,
 
     quotationMessage,
 
     pdfOptions,
 
     authorizedSignatureUrl:
-      quotation.organization
-        .quotationSignatureUrl ??
-      null,
+      quotation.organization.quotationSignatureUrl ?? null,
 
     authorizedSignatoryName:
-      quotation.organization
-        .quotationSignatoryName ??
-      null,
+      quotation.organization.quotationSignatoryName ?? null,
 
     authorizedSignatoryTitle:
-      quotation.organization
-        .quotationSignatoryTitle ??
-      null,
+      quotation.organization.quotationSignatoryTitle ?? null,
 
     showQuotationSignature:
-      quotation.organization
-        .showQuotationSignature ??
-      false,
+      quotation.organization.showQuotationSignature ?? false,
 
-    preparedBy:
-      quotation.createdBy.name,
+    preparedBy: quotation.createdBy.name,
   };
 }

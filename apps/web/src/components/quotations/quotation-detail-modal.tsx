@@ -1,48 +1,26 @@
 "use client";
 
-import {
-  QuotationActions,
-} from "@/components/quotations/quotation-actions";
+import { QuotationActions } from "@/components/quotations/quotation-actions";
 
-import {
-  QuotationCustomerResponseCard,
-} from "@/components/quotations/quotation-customer-response-card";
+import { QuotationCustomerResponseCard } from "@/components/quotations/quotation-customer-response-card";
 
-import {
-  QuotationDetailHeader,
-} from "@/components/quotations/quotation-detail-header";
+import { QuotationDetailHeader } from "@/components/quotations/quotation-detail-header";
 
-import {
-  QuotationFinancialSummary,
-} from "@/components/quotations/quotation-financial-summary";
+import { QuotationFinancialSummary } from "@/components/quotations/quotation-financial-summary";
 
-import {
-  QuotationInfoGrid,
-} from "@/components/quotations/quotation-info-grid";
+import { QuotationInfoGrid } from "@/components/quotations/quotation-info-grid";
 
-import {
-  QuotationItemsTable,
-} from "@/components/quotations/quotation-items-table";
+import { QuotationItemsTable } from "@/components/quotations/quotation-items-table";
 
-import {
-  QuotationNotesTerms,
-} from "@/components/quotations/quotation-notes-terms";
+import { QuotationNotesTerms } from "@/components/quotations/quotation-notes-terms";
 
-import {
-  QuotationPdfActions,
-} from "@/components/quotations/pdf/quotation-pdf-actions";
+import { QuotationPdfActions } from "@/components/quotations/pdf/quotation-pdf-actions";
 
-import {
-  QuotationSendResult,
-} from "@/components/quotations/quotation-send-result";
+import { QuotationSendResult } from "@/components/quotations/quotation-send-result";
 
-import {
-  QufoModal,
-} from "@/components/ui/qufo-modal";
+import { QufoModal } from "@/components/ui/qufo-modal";
 
-import type {
-  QuotationDetail,
-} from "@/types/quotation";
+import type { QuotationDetail } from "@/types/quotation";
 
 type QuotationDetailModalProps = {
   quotation: QuotationDetail;
@@ -77,7 +55,6 @@ export function QuotationDetailModal({
   onCopyCustomerLink,
   onOpenCustomerView,
 }: QuotationDetailModalProps) {
-
   return (
     <QufoModal
       title={`Quotation ${quotation.quotationNumber}`}
@@ -86,69 +63,41 @@ export function QuotationDetailModal({
       size="5xl"
       customHeader={
         <QuotationDetailHeader
-          quotation={
-            quotation
-          }
-          loading={
-            loading
-          }
-          onClose={
-            onClose
-          }
+          quotation={quotation}
+          loading={loading}
+          onClose={onClose}
         />
       }
     >
       <div className="min-w-0 space-y-7">
-
         {quotation.subject && (
           <p className="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-400">
-            SUBJECT: {" "}<span className="font-bold text-white">{quotation.subject}</span>
+            SUBJECT:{" "}
+            <span className="font-bold text-white">{quotation.subject}</span>
           </p>
         )}
 
-        <QuotationInfoGrid
-          quotation={
-            quotation
-          }
-        />
+        <QuotationInfoGrid quotation={quotation} />
 
-        <QuotationCustomerResponseCard
-          quotation={
-            quotation
-          }
-        />
+        <QuotationCustomerResponseCard quotation={quotation} />
 
         <QuotationItemsTable
-          items={
-            quotation.items
-          }
+          items={quotation.items}
           currency={quotation.currency}
         />
 
         <QuotationFinancialSummary
-          quotation={
-            quotation
-          }
+          quotation={quotation}
           currency={quotation.currency}
         />
 
-        <QuotationNotesTerms
-          quotation={
-            quotation
-          }
-        />
+        <QuotationNotesTerms quotation={quotation} />
 
-        {sentUrl && (
-          <QuotationSendResult
-            url={sentUrl}
-          />
-        )}
+        {sentUrl && <QuotationSendResult url={sentUrl} />}
 
         <div className="flex flex-col gap-3 border-t border-[var(--qufo-border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
           {/* Document action - left */}
-          <QuotationPdfActions
-            quotation={quotation}
-          />
+          <QuotationPdfActions quotation={quotation} />
 
           {/* Workflow actions - right */}
           <QuotationActions
@@ -162,7 +111,6 @@ export function QuotationDetailModal({
             onOpenCustomerView={onOpenCustomerView}
           />
         </div>
-        
       </div>
     </QufoModal>
   );
