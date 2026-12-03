@@ -142,7 +142,7 @@ export function useQuotationForm({
 
   const [taxRate, setTaxRate] = useState(String(quotation?.taxRate ?? 0));
 
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState(quotation?.subject ?? "");
 
   const [quotationMessage, setQuotationMessage] = useState("");
 
