@@ -1,451 +1,256 @@
-import {
-  Image,
-  StyleSheet,
-  Text,
-  View,
-} from "@react-pdf/renderer";
+import { Image, StyleSheet, Text, View } from "@react-pdf/renderer";
 
-import type {
-  QuotationPdfData,
-} from "./quotation-pdf-types";
+import type { QuotationPdfData } from "./quotation-pdf-types";
 
-import {
-  formatPdfCurrency,
-} from "@/utils/currency";
+import { formatPdfCurrency } from "@/utils/currency";
+import { formatWarranty } from "@/utils/warranty";
 
-import {
-  formatWarranty,
-} from "@/utils/warranty";
+const styles = StyleSheet.create({
+  table: {
+    marginTop: 5,
+    borderWidth: 1,
+    borderColor: "#E5E7EB",
+    borderRadius: 5,
+  },
 
-const styles =
-  StyleSheet.create({
-    table: {
-      marginTop: 5,
+  row: {
+    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E7EB",
+    minHeight: 34,
+    alignItems: "center",
+  },
 
-      borderWidth: 1,
+  headerRow: {
+    backgroundColor: "#F8FAFC",
+    minHeight: 29,
+  },
 
-      borderColor:
-        "#E5E7EB",
+  headerText: {
+    fontSize: 7.5,
+    fontWeight: 700,
+    color: "#64748B",
+    textTransform: "uppercase",
+    letterSpacing: 0.5,
+  },
 
-      borderRadius: 5,
-    },
+  cell: {
+    paddingHorizontal: 7,
+    paddingVertical: 7,
+    fontSize: 8.5,
+    color: "#374151",
+  },
 
-    row: {
-      flexDirection:
-        "row",
+  number: {
+    width: "7%",
+    textAlign: "center",
+  },
 
-      borderBottomWidth: 1,
+  description: {
+    width: "45%",
+  },
 
-      borderBottomColor:
-        "#E5E7EB",
+  qty: {
+    width: "10%",
+    textAlign: "right",
+  },
 
-      minHeight: 34,
+  unit: {
+    width: "10%",
+    textAlign: "center",
+  },
 
-      alignItems:
-        "center",
-    },
+  price: {
+    width: "14%",
+    textAlign: "right",
+  },
 
-    lastRow: {
-      borderBottomWidth: 0,
-    },
+  amount: {
+    width: "14%",
+    textAlign: "right",
+  },
 
-    headerRow: {
-      backgroundColor:
-        "#F8FAFC",
+  itemBlock: {
+    borderBottomWidth: 1,
+    borderBottomColor: "#E5E7EB",
+  },
 
-      minHeight: 29,
-    },
+  lastItemBlock: {
+    borderBottomWidth: 0,
+  },
 
-    headerText: {
-      fontSize: 7.5,
+  itemNameRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingTop: 9,
+    paddingHorizontal: 7,
+  },
 
-      fontWeight: 700,
+  itemImage: {
+    width: 34,
+    height: 34,
+    marginRight: 7,
+    borderRadius: 3,
+    objectFit: "cover",
+  },
 
-      color: "#64748B",
+  itemName: {
+    fontSize: 8.5,
+    fontWeight: 700,
+    color: "#111827",
+    lineHeight: 1.4,
+  },
 
-      textTransform:
-        "uppercase",
+  itemDescriptionRow: {
+    flexDirection: "row",
+    paddingBottom: 9,
+    paddingHorizontal: 7,
+  },
 
-      letterSpacing: 0.5,
-    },
+  descriptionSpacer: {
+    width: "7%",
+  },
 
-    cell: {
-      paddingHorizontal: 7,
+  itemText: {
+    width: "93%",
+    paddingHorizontal: 7,
+  },
 
-      paddingVertical: 7,
+  itemDescription: {
+    marginTop: 3,
+    fontSize: 7.5,
+    color: "#6B7280",
+    lineHeight: 1.5,
+  },
 
-      fontSize: 8.5,
+  warranty: {
+    marginTop: 5,
+    fontSize: 7.3,
+    color: "#475569",
+    lineHeight: 1.45,
+  },
 
-      color: "#374151",
-    },
+  warrantyLabel: {
+    fontWeight: 700,
+    color: "#334155",
+  },
 
-    number: {
-      width: "7%",
-
-      textAlign:
-        "center",
-    },
-
-    description: {
-      width: "45%",
-    },
-
-    qty: {
-      width: "10%",
-
-      textAlign:
-        "right",
-    },
-
-    unit: {
-      width: "10%",
-
-      textAlign:
-        "center",
-    },
-
-    price: {
-      width: "14%",
-
-      textAlign:
-        "right",
-    },
-
-    amount: {
-      width: "14%",
-
-      textAlign:
-        "right",
-    },
-
-    itemContent: {
-      flexDirection:
-        "row",
-
-      alignItems:
-        "flex-start",
-    },
-
-    itemImage: {
-      width: 34,
-
-      height: 34,
-
-      marginRight: 7,
-
-      borderRadius: 3,
-
-      objectFit:
-        "cover",
-    },
-
-    itemText: {
-      flexGrow: 1,
-
-      flexShrink: 1,
-    },
-
-    itemName: {
-      fontSize: 8.5,
-
-      fontWeight: 600,
-
-      color: "#111827",
-
-      lineHeight: 1.35,
-    },
-
-    itemDescription: {
-      marginTop: 3,
-
-      fontSize: 7.5,
-
-      color: "#6B7280",
-
-      lineHeight: 1.4,
-    },
-
-    warranty: {
-      marginTop: 4,
-
-      fontSize: 7.3,
-
-      color: "#475569",
-
-      lineHeight: 1.4,
-    },
-
-    warrantyLabel: {
-      fontWeight: 700,
-
-      color: "#334155",
-    },
-
-    warrantyTerms: {
-      marginTop: 2,
-
-      fontSize: 7,
-
-      color: "#64748B",
-
-      lineHeight: 1.4,
-    },
-  });
+  warrantyTerms: {
+    marginTop: 3,
+    fontSize: 7,
+    color: "#64748B",
+    lineHeight: 1.5,
+  },
+});
 
 type Props = {
-  data: Pick<
-    QuotationPdfData,
-    "items" | "currency"
-  >;
+  data: Pick<QuotationPdfData, "items" | "currency">;
 };
 
-export function QuotationPdfItems({
-  data,
-}: Props) {
+export function QuotationPdfItems({ data }: Props) {
   return (
-    <View
-      style={
-        styles.table
-      }
-    >
-      {/* Header */}
-      <View
-        style={[
-          styles.row,
-          styles.headerRow,
-        ]}
-        fixed
-      >
-        <Text
-          style={[
-            styles.cell,
-            styles.headerText,
-            styles.number,
-          ]}
-        >
-          #
-        </Text>
+    <View style={styles.table}>
+      {/* Table Header */}
+      <View style={[styles.row, styles.headerRow]} fixed>
+        <Text style={[styles.cell, styles.headerText, styles.number]}>#</Text>
 
-        <Text
-          style={[
-            styles.cell,
-            styles.headerText,
-            styles.description,
-          ]}
-        >
+        <Text style={[styles.cell, styles.headerText, styles.description]}>
           Description
         </Text>
 
-        <Text
-          style={[
-            styles.cell,
-            styles.headerText,
-            styles.qty,
-          ]}
-        >
-          Qty
-        </Text>
+        <Text style={[styles.cell, styles.headerText, styles.qty]}>Qty</Text>
 
-        <Text
-          style={[
-            styles.cell,
-            styles.headerText,
-            styles.unit,
-          ]}
-        >
-          Unit
-        </Text>
+        <Text style={[styles.cell, styles.headerText, styles.unit]}>Unit</Text>
 
-        <Text
-          style={[
-            styles.cell,
-            styles.headerText,
-            styles.price,
-          ]}
-        >
-          Rate
-        </Text>
+        <Text style={[styles.cell, styles.headerText, styles.price]}>Rate</Text>
 
-        <Text
-          style={[
-            styles.cell,
-            styles.headerText,
-            styles.amount,
-          ]}
-        >
+        <Text style={[styles.cell, styles.headerText, styles.amount]}>
           Amount
         </Text>
       </View>
 
-      {/* Items */}
-      {data.items.map(
-        (
-          item,
-          index,
-        ) => {
-          const warranty =
-            formatWarranty(
-              item.warrantyDuration,
-              item.warrantyUnit,
-            );
+      {/* Quotation Items */}
+      {data.items.map((item, index) => {
+        const warranty = formatWarranty(
+          item.warrantyDuration,
+          item.warrantyUnit,
+        );
 
-          return (
-            <View
-              key={
-                item.id
-              }
-              style={[
-                styles.row,
+        const hasDescription = Boolean(item.description?.trim());
 
-                index ===
-                  data.items.length -
-                    1
-                  ? styles.lastRow
-                  : {},
-              ]}
-              wrap={false}
-            >
-              {/* Number */}
-              <Text
-                style={[
-                  styles.cell,
-                  styles.number,
-                ]}
-              >
-                {index + 1}
+        const hasWarranty = Boolean(warranty);
+
+        const hasWarrantyTerms = Boolean(item.warrantyTerms?.trim());
+
+        return (
+          <View
+            key={item.id}
+            style={[
+              styles.itemBlock,
+              index === data.items.length - 1 ? styles.lastItemBlock : {},
+            ]}
+          >
+            {/* Numerical Columns */}
+            <View style={styles.row} wrap={false}>
+              <Text style={[styles.cell, styles.number]}>{index + 1}</Text>
+
+              {/* Keep description column aligned */}
+              <View style={[styles.cell, styles.description]} />
+
+              <Text style={[styles.cell, styles.qty]}>{item.quantity}</Text>
+
+              <Text style={[styles.cell, styles.unit]}>{item.unit || "-"}</Text>
+
+              <Text style={[styles.cell, styles.price]}>
+                {formatPdfCurrency(item.unitPrice, data.currency)}
               </Text>
 
-              {/* Item */}
-              <View
-                style={[
-                  styles.cell,
-                  styles.description,
-                ]}
-              >
-                <View
-                  style={
-                    styles.itemContent
-                  }
-                >
-                  {item.imageUrl && (
-                    <Image
-                      src={
-                        item.imageUrl
-                      }
-                      style={
-                        styles.itemImage
-                      }
-                    />
-                  )}
-
-                  <View
-                    style={
-                      styles.itemText
-                    }
-                  >
-                    <Text
-                      style={
-                        styles.itemName
-                      }
-                    >
-                      {item.name}
-                    </Text>
-
-                    {item.description?.trim() && (
-                      <Text
-                        style={
-                          styles.itemDescription
-                        }
-                      >
-                        {
-                          item.description.trim()
-                        }
-                      </Text>
-                    )}
-
-                    {warranty && (
-                      <Text
-                        style={
-                          styles.warranty
-                        }
-                      >
-                        <Text
-                          style={
-                            styles.warrantyLabel
-                          }
-                        >
-                          Warranty:{" "}
-                        </Text>
-
-                        {warranty}
-                      </Text>
-                    )}
-
-                    {warranty &&
-                      item.warrantyTerms?.trim() && (
-                        <Text
-                          style={
-                            styles.warrantyTerms
-                          }
-                        >
-                          {
-                            item.warrantyTerms.trim()
-                          }
-                        </Text>
-                      )}
-                  </View>
-                </View>
-              </View>
-
-              {/* Quantity */}
-              <Text
-                style={[
-                  styles.cell,
-                  styles.qty,
-                ]}
-              >
-                {item.quantity}
-              </Text>
-
-              {/* Unit */}
-              <Text
-                style={[
-                  styles.cell,
-                  styles.unit,
-                ]}
-              >
-                {item.unit || "-"}
-              </Text>
-
-              {/* Unit price */}
-              <Text
-                style={[
-                  styles.cell,
-                  styles.price,
-                ]}
-              >
-                {formatPdfCurrency(
-                  item.unitPrice,
-                  data.currency,
-                )}
-              </Text>
-
-              {/* Total */}
-              <Text
-                style={[
-                  styles.cell,
-                  styles.amount,
-                ]}
-              >
-                {formatPdfCurrency(
-                  item.total,
-                  data.currency,
-                )}
+              <Text style={[styles.cell, styles.amount]}>
+                {formatPdfCurrency(item.total, data.currency)}
               </Text>
             </View>
-          );
-        },
-      )}
+
+            {/* Product Name */}
+            <View style={styles.itemNameRow}>
+              {item.imageUrl && (
+                <Image src={item.imageUrl} style={styles.itemImage} />
+              )}
+
+              <View style={{ flexGrow: 1 }}>
+                <Text style={styles.itemName}>{item.name}</Text>
+              </View>
+            </View>
+
+            {/* Long Description - Allow Page Breaks */}
+            {(hasDescription || hasWarranty || hasWarrantyTerms) && (
+              <View style={styles.itemDescriptionRow}>
+                <View style={styles.descriptionSpacer} />
+
+                <View style={styles.itemText}>
+                  {hasDescription && (
+                    <Text style={styles.itemDescription}>
+                      {item.description!.trim()}
+                    </Text>
+                  )}
+
+                  {hasWarranty && (
+                    <Text style={styles.warranty}>
+                      <Text style={styles.warrantyLabel}>Warranty: </Text>
+                      {warranty}
+                    </Text>
+                  )}
+
+                  {hasWarranty && hasWarrantyTerms && (
+                    <Text style={styles.warrantyTerms}>
+                      {item.warrantyTerms!.trim()}
+                    </Text>
+                  )}
+                </View>
+              </View>
+            )}
+          </View>
+        );
+      })}
     </View>
   );
 }
