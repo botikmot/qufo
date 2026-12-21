@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://qufo.im"),
 
   title: {
-    default: "QUFO — Business Workflow Management",
+    default: "QUFO - Business Workflow Management",
     template: "%s | QUFO",
   },
 
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     url: "https://qufo.im",
     siteName: "QUFO",
 
-    title: "QUFO — Run Your Entire Workflow Without the Chaos",
+    title: "QUFO - Run Your Entire Workflow Without the Chaos",
 
     description:
       "Manage customers, quotations, approvals, jobs, payments, and customer tracking in one connected workspace.",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
         url: "/images/qufo-social-preview.png",
         width: 1200,
         height: 630,
-        alt: "QUFO — Business Workflow Management",
+        alt: "QUFO - Business Workflow Management",
       },
     ],
   },

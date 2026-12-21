@@ -13,7 +13,7 @@ import { ContactSection } from "@/components/marketing/contact-section";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "QUFO — Run Your Entire Workflow Without the Chaos",
+  title: "QUFO - Run Your Entire Workflow Without the Chaos",
 
   description:
     "Manage customers, quotations, approvals, jobs, payments, and customer tracking in one connected workspace.",

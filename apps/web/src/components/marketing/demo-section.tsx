@@ -1,10 +1,10 @@
-import { CheckCircle2, CirclePlay, Clock3, MonitorPlay } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock3, MonitorPlay } from "lucide-react";
 
 export function DemoSection() {
   return (
     <section
       id="demo"
-      className="relative scroll-mt-20 overflow-hidden py-24 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-white/[0.05] py-24 sm:py-28"
     >
       {/* Background glow */}
       <div className="pointer-events-none absolute inset-0">
@@ -13,29 +13,30 @@ export function DemoSection() {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="mx-auto max-w-4xl text-center">
           <div className="mx-auto flex size-12 items-center justify-center rounded-2xl border border-cyan-400/15 bg-cyan-400/[0.07] shadow-[0_0_30px_rgba(34,211,238,.08)]">
-            <CirclePlay className="size-6 text-cyan-300" />
+            <MonitorPlay className="size-6 text-cyan-300" />
           </div>
 
-          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-400">
             Product Demo
           </p>
 
           <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
-            See QUFO in action.
+            See How QUFO Turns Quotations Into Completed Jobs.
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-slate-400">
-            See how a customer transaction moves from quotation to approval,
-            production, payment, tracking, and completion — all inside one
-            connected workflow.
+            Watch how QUFO takes a customer from quotation to approval,
+            production, payment, and completion - without juggling spreadsheets
+            or disconnected tools.
           </p>
 
+          {/* Demo Information */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500 sm:text-sm">
             <span className="flex items-center gap-2">
               <Clock3 className="size-4 text-emerald-400" />
-              About 3 minutes
+              About 5 minutes
             </span>
 
             <span className="flex items-center gap-2">
@@ -50,14 +51,15 @@ export function DemoSection() {
           </div>
         </div>
 
-        {/* Video */}
-        <div className="relative mx-auto mt-12 max-w-6xl">
-          <div className="absolute inset-x-[12%] bottom-[-3rem] h-28 rounded-full bg-cyan-400/[0.08] blur-[90px]" />
+        {/* Video Container */}
+        <div className="relative mx-auto mt-12 max-w-4xl">
+          {/* Video Glow */}
+          <div className="absolute inset-x-[12%] bottom-[-2rem] h-24 rounded-full bg-cyan-400/[0.08] blur-[90px]" />
 
-          <div className="relative overflow-hidden rounded-[1.5rem] border border-white/[0.10] bg-white/[0.035] p-1.5 shadow-[0_40px_120px_rgba(0,0,0,.65)] backdrop-blur-xl sm:rounded-[2rem] sm:p-3">
-            <div className="overflow-hidden rounded-[1.15rem] border border-white/[0.07] bg-black sm:rounded-[1.5rem]">
-              {/* Browser style top bar */}
-              <div className="flex h-9 items-center border-b border-white/[0.06] bg-[#091522] px-3 sm:h-11 sm:px-4">
+          <div className="relative overflow-hidden rounded-[1.25rem] border border-white/[0.10] bg-white/[0.035] p-1.5 shadow-[0_30px_100px_rgba(0,0,0,.55)] backdrop-blur-xl sm:rounded-[1.75rem] sm:p-2.5">
+            <div className="overflow-hidden rounded-[1rem] border border-white/[0.07] bg-black sm:rounded-[1.25rem]">
+              {/* Browser Top Bar */}
+              <div className="flex h-8 items-center border-b border-white/[0.06] bg-[#091522] px-3 sm:h-10 sm:px-4">
                 <div className="flex gap-1.5">
                   <span className="size-2 rounded-full bg-white/10 sm:size-2.5" />
                   <span className="size-2 rounded-full bg-white/10 sm:size-2.5" />
@@ -69,6 +71,7 @@ export function DemoSection() {
                 </div>
               </div>
 
+              {/* Actual Product Video */}
               <video
                 controls
                 playsInline
@@ -86,21 +89,55 @@ export function DemoSection() {
           </div>
         </div>
 
-        {/* Bottom message */}
-        <div className="mx-auto mt-10 max-w-3xl text-center">
-          <p className="text-sm leading-7 text-slate-500">
-            Customer
-            <span className="mx-2 text-emerald-400">→</span>
-            Quotation
-            <span className="mx-2 text-emerald-400">→</span>
-            Approval
-            <span className="mx-2 text-emerald-400">→</span>
-            Job
-            <span className="mx-2 text-emerald-400">→</span>
-            Payment
-            <span className="mx-2 text-emerald-400">→</span>
-            Completion
-          </p>
+        {/* Conversion CTA */}
+        <div className="relative mx-auto mt-20 max-w-4xl overflow-hidden rounded-3xl border border-emerald-400/15 bg-gradient-to-br from-emerald-400/[0.09] via-cyan-400/[0.04] to-transparent px-6 py-12 text-center sm:px-12 sm:py-14">
+          {/* Background Glow */}
+          <div className="pointer-events-none absolute -right-20 -top-24 size-64 rounded-full bg-emerald-400/[0.07] blur-3xl" />
+
+          <div className="relative">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
+              YOUR BUSINESS, BETTER CONNECTED
+            </p>
+
+            <h3 className="mx-auto mt-4 max-w-2xl text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+              Ready to simplify the way you run your business?
+            </h3>
+
+            <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-slate-400 sm:text-base">
+              Start managing customers, creating professional quotations,
+              tracking jobs, and collecting payments - all from one connected
+              workspace.
+            </p>
+
+            {/* Primary CTA */}
+            <div className="mt-8">
+              <a
+                href="/register"
+                className="group inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-400 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-400/10 transition duration-200 hover:-translate-y-0.5 hover:bg-emerald-300"
+              >
+                Start Your 30-Day Free Trial
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </a>
+            </div>
+
+            {/* Trust Indicators */}
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-slate-500">
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="size-3.5 text-emerald-400" />
+                No credit card
+              </span>
+
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="size-3.5 text-emerald-400" />
+                Quick setup
+              </span>
+
+              <span className="flex items-center gap-1.5">
+                <CheckCircle2 className="size-3.5 text-emerald-400" />
+                30-day free trial
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
