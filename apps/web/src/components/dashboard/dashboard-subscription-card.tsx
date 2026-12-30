@@ -75,7 +75,7 @@ export function DashboardSubscriptionCard({
 
       {/* Lifetime Access */}
 
-      {lifetime && active && (
+      {/* {lifetime && active && (
         <div className="mt-5 rounded-xl border border-emerald-400/10 bg-emerald-400/[0.035] px-4 py-3">
           <p className="text-sm font-medium text-emerald-300">
             Lifetime access
@@ -85,7 +85,7 @@ export function DashboardSubscriptionCard({
             Your subscription never expires.
           </p>
         </div>
-      )}
+      )} */}
 
       {/* Regular Subscription Countdown */}
 
