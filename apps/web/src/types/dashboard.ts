@@ -92,6 +92,10 @@ export type DashboardResponse = {
     trialDaysRemaining: number | null;
 
     daysRemaining: number | null;
+
+    accessType: "RECURRING" | "LIFETIME" | null;
+
+    source: "DIRECT" | "APPSUMO" | "DEALIFY" | null;
   };
 
   stats: {

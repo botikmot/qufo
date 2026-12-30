@@ -1,12 +1,7 @@
 export type PlatformSubscriptionStatus =
-  | "TRIALING"
-  | "ACTIVE"
-  | "PAST_DUE"
-  | "CANCELLED"
-  | "EXPIRED";
+  "TRIALING" | "ACTIVE" | "PAST_DUE" | "CANCELLED" | "EXPIRED";
 
-export type PlatformSubscriptionPlan =
-  | "STANDARD";
+export type PlatformSubscriptionPlan = "STANDARD";
 
 export type PlatformAdminDashboardStats = {
   totalTenants: number;
@@ -41,6 +36,14 @@ export type PlatformTenantSubscription = {
 
   expiresAt?: string | null;
   daysRemaining?: number | null;
+
+  source?: PlatformSubscriptionSource;
+
+  accessType?: PlatformSubscriptionAccessType;
+
+  dealifyTier?: "TIER_2" | "TIER_3" | null;
+
+  dealifyActivatedAt?: string | null;
 };
 
 export type PlatformRecentTenant = {
@@ -52,9 +55,7 @@ export type PlatformRecentTenant = {
 
   owner: PlatformTenantOwner | null;
 
-  subscription:
-    | PlatformTenantSubscription
-    | null;
+  subscription: PlatformTenantSubscription | null;
 
   daysRemaining: number | null;
 };
@@ -82,9 +83,7 @@ export type PlatformTenant = {
 
   owner: PlatformTenantOwner | null;
 
-  subscription:
-    | PlatformTenantSubscription
-    | null;
+  subscription: PlatformTenantSubscription | null;
 
   usage: PlatformTenantUsage;
 };
@@ -102,14 +101,9 @@ export type PlatformTenantsResponse = {
   };
 };
 
-
 export type PlatformTenantMember = {
   id: string;
-  role:
-    | "OWNER"
-    | "ADMIN"
-    | "MANAGER"
-    | "STAFF";
+  role: "OWNER" | "ADMIN" | "MANAGER" | "STAFF";
 
   joinedAt: string;
 
@@ -141,26 +135,21 @@ export type PlatformTenantDetail = {
   createdAt: string;
   updatedAt: string;
 
-  owner:
-    | {
-        id: string;
-        name: string;
-        email: string;
-        phone: string | null;
-        avatarUrl: string | null;
-        status: string;
-        lastLoginAt: string | null;
-      }
-    | null;
+  owner: {
+    id: string;
+    name: string;
+    email: string;
+    phone: string | null;
+    avatarUrl: string | null;
+    status: string;
+    lastLoginAt: string | null;
+  } | null;
 
-  subscription:
-    | PlatformTenantSubscription
-    | null;
+  subscription: PlatformTenantSubscription | null;
 
   usage: PlatformTenantUsage;
 
-  members:
-    PlatformTenantMember[];
+  members: PlatformTenantMember[];
 };
 
 export type RenewPlatformTenantResponse = {
@@ -171,7 +160,9 @@ export type RenewPlatformTenantResponse = {
     name: string;
   };
 
-  subscription:
-    | PlatformTenantSubscription
-    | null;
+  subscription: PlatformTenantSubscription | null;
 };
+
+export type PlatformSubscriptionSource = "DIRECT" | "APPSUMO" | "DEALIFY";
+
+export type PlatformSubscriptionAccessType = "RECURRING" | "LIFETIME";

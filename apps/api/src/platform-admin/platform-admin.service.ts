@@ -44,13 +44,17 @@ export class PlatformAdminService {
   private getSubscriptionExpiry(
     subscription: {
       status: string;
-
+      accessType: string;
       trialEndsAt: Date | null;
-
       currentPeriodEnd: Date | null;
     } | null,
   ) {
     if (!subscription) {
+      return null;
+    }
+
+    // Lifetime access never expires.
+    if (subscription.accessType === 'LIFETIME') {
       return null;
     }
 
@@ -390,6 +394,12 @@ export class PlatformAdminService {
               plan: true,
               status: true,
 
+              // Subscription entitlement
+              source: true,
+              accessType: true,
+              dealifyTier: true,
+              dealifyActivatedAt: true,
+
               trialStartedAt: true,
               trialEndsAt: true,
 
@@ -525,6 +535,12 @@ export class PlatformAdminService {
             id: true,
             plan: true,
             status: true,
+
+            // Subscription entitlement
+            source: true,
+            accessType: true,
+            dealifyTier: true,
+            dealifyActivatedAt: true,
 
             trialStartedAt: true,
             trialEndsAt: true,

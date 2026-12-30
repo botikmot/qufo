@@ -552,6 +552,11 @@ export class DashboardService {
 
         status: subscriptionState?.status ?? null,
 
+        // Subscription entitlement
+        accessType: tenant.subscription?.accessType ?? null,
+
+        source: tenant.subscription?.source ?? null,
+
         trialStartedAt: tenant.subscription?.trialStartedAt ?? null,
 
         trialEndsAt: tenant.subscription?.trialEndsAt ?? null,

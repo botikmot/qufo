@@ -1,4 +1,4 @@
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Infinity } from "lucide-react";
 
 import { formatEnumLabel } from "@/utils/string";
 
@@ -20,6 +20,8 @@ export function DashboardSubscriptionCard({
 
   const active = subscription.status === "ACTIVE";
 
+  const lifetime = subscription.accessType === "LIFETIME";
+
   const readOnly =
     subscription.status === "EXPIRED" ||
     subscription.status === "PAST_DUE" ||
@@ -38,16 +40,20 @@ export function DashboardSubscriptionCard({
             Subscription
           </p>
 
-          <div className="flex mt-2 items-center space-x-3">
+          <div className="mt-2 flex items-center space-x-3">
             <p className="text-lg font-semibold text-slate-200">
-              {subscription.plan
-                ? formatEnumLabel(subscription.plan)
-                : "No plan"}
-            </p>{" "}
-            |
+              {lifetime
+                ? "Lifetime"
+                : subscription.plan
+                  ? formatEnumLabel(subscription.plan)
+                  : "No plan"}
+            </p>
+
+            <span className="text-slate-500">|</span>
+
             <p
               className={[
-                "mt-1 text-xs ml-3",
+                "mt-1 ml-1 text-xs",
                 active
                   ? "text-emerald-400"
                   : trialing
@@ -63,11 +69,27 @@ export function DashboardSubscriptionCard({
         </div>
 
         <div className="flex size-10 items-center justify-center rounded-xl bg-violet-400/[0.07] text-violet-300">
-          <CalendarDays size={18} />
+          {lifetime ? <Infinity size={20} /> : <CalendarDays size={18} />}
         </div>
       </div>
 
-      {(trialing || active) && daysRemaining !== null && (
+      {/* Lifetime Access */}
+
+      {lifetime && active && (
+        <div className="mt-5 rounded-xl border border-emerald-400/10 bg-emerald-400/[0.035] px-4 py-3">
+          <p className="text-sm font-medium text-emerald-300">
+            Lifetime access
+          </p>
+
+          <p className="mt-1 text-xs text-slate-500">
+            Your subscription never expires.
+          </p>
+        </div>
+      )}
+
+      {/* Regular Subscription Countdown */}
+
+      {!lifetime && (trialing || active) && daysRemaining !== null && (
         <div className="mt-5 rounded-xl border border-emerald-400/10 bg-emerald-400/[0.035] px-4 py-3">
           <p className="text-sm font-medium text-slate-200">
             {daysRemaining} {daysRemaining === 1 ? "day" : "days"} remaining
@@ -79,6 +101,8 @@ export function DashboardSubscriptionCard({
           </p>
         </div>
       )}
+
+      {/* Read-only State */}
 
       {readOnly && (
         <div className="mt-5 rounded-xl border border-amber-400/10 bg-amber-400/[0.035] px-4 py-3">
